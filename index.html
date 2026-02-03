@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeBuilder - Create Professional Resumes Online</title>
+    <meta name="description" content="Free online resume builder. Create professional resumes in minutes with our easy-to-use templates. Download as PDF.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Resume<span>Builder</span></a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#templates" class="nav-link">Templates</a></li>
+                <li><a href="#builder" class="nav-link btn-primary">Create Resume</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Create Your Professional Resume in Minutes</h1>
+                <p>Build a resume that stands out. Free, quick, and easy to use for students and professionals. No signup required.</p>
+                <div class="hero-btns">
+                    <a href="#builder" class="btn btn-primary">Create Resume</a>
+                    <a href="#templates" class="btn btn-secondary">View Templates</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/images/hero_illustration.png" alt="Resume Builder Illustration">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Us?</h2>
+                <p>Features designed to help you get hired faster.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-magic"></i></div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple fill-in-the-blanks process. No design skills needed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-eye"></i></div>
+                    <h3>Live Preview</h3>
+                    <p>See your resume update in real-time as you type.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>ATS-Friendly</h3>
+                    <p>Templates designed to pass Applicant Tracking Systems.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-download"></i></div>
+                    <h3>Instant Download</h3>
+                    <p>Download your resume as a high-quality PDF instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="templates">
+        <div class="container">
+            <div class="section-header">
+                <h2>Professional Templates</h2>
+                <p>Choose a style that fits your career goals.</p>
+            </div>
+            <div class="templates-grid">
+                <!-- Classic Template -->
+                <div class="template-card" data-template="classic">
+                    <div class="template-img">
+                        <img src="assets/images/template_classic.png" alt="Classic Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Classic</h3>
+                        <button class="btn btn-sm btn-outline select-template-btn" onclick="setTemplate('classic')">Use Template</button>
+                    </div>
+                </div>
+                <!-- Modern Template -->
+                <div class="template-card" data-template="modern">
+                    <div class="template-img">
+                        <img src="assets/images/template_modern.png" alt="Modern Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Modern</h3>
+                        <button class="btn btn-sm btn-outline select-template-btn" onclick="setTemplate('modern')">Use Template</button>
+                    </div>
+                </div>
+                <!-- Minimal Template -->
+                <div class="template-card" data-template="minimal">
+                    <div class="template-img">
+                        <img src="assets/images/template_minimal.png" alt="Minimal Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Minimal</h3>
+                        <button class="btn btn-sm btn-outline select-template-btn" onclick="setTemplate('minimal')">Use Template</button>
+                    </div>
+                </div>
+                <!-- Creative Template -->
+                <div class="template-card" data-template="creative">
+                    <div class="template-img">
+                        <img src="assets/images/template_creative.png" alt="Creative Template">
+                    </div>
+                    <div class="template-info">
+                        <h3>Creative</h3>
+                        <button class="btn btn-sm btn-outline select-template-btn" onclick="setTemplate('creative')">Use Template</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Builder Section -->
+    <section id="builder" class="builder">
+        <div class="container builder-container">
+            <!-- Left Side: Input Form -->
+            <div class="builder-form-container">
+                <div class="form-header">
+                    <h3>Enter Your Details</h3>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-sm btn-danger" onclick="clearForm()">Clear</button>
+                        <button type="button" class="btn btn-sm btn-success" onclick="loadExample()">Load Example</button>
+                    </div>
+                </div>
+                
+                <form id="resume-form">
+                    <!-- Personal Info -->
+                    <fieldset>
+                        <legend>Personal Information</legend>
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="e.g. John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g. Software Engineer">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="e.g. john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" placeholder="e.g. +1 234 567 890">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" placeholder="e.g. New York, USA">
+                        </div>
+                        <div class="form-group">
+                            <label for="summary">Professional Summary</label>
+                            <textarea id="summary" rows="3" placeholder="Briefly describe your career goals and achievements..."></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Education -->
+                    <fieldset>
+                        <legend>Education</legend>
+                        <div id="education-fields">
+                            <div class="education-item">
+                                <div class="form-group">
+                                    <label>Degree / Course</label>
+                                    <input type="text" class="edu-degree" placeholder="e.g. B.Sc. Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>University / College</label>
+                                    <input type="text" class="edu-school" placeholder="e.g. Harvard University">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Year</label>
+                                        <input type="text" class="edu-year" placeholder="e.g. 2018 - 2022">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add" onclick="addEducation()"><i class="fas fa-plus"></i> Add Education</button>
+                    </fieldset>
+
+                    <!-- Skills -->
+                    <fieldset>
+                        <legend>Skills</legend>
+                        <div class="form-group">
+                            <label for="skills">Skills (Comma separated)</label>
+                            <input type="text" id="skills" placeholder="e.g. HTML, CSS, JavaScript, React, Node.js">
+                        </div>
+                    </fieldset>
+
+                    <!-- Experience -->
+                    <fieldset>
+                        <legend>Experience</legend>
+                        <div id="experience-fields">
+                            <div class="experience-item">
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="exp-title" placeholder="e.g. Frontend Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company</label>
+                                    <input type="text" class="exp-company" placeholder="e.g. Tech Corp">
+                                </div>
+                                <div class="form-group">
+                                    <label>Duration</label>
+                                    <input type="text" class="exp-duration" placeholder="e.g. Jan 2023 - Present">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea class="exp-desc" rows="2" placeholder="Describe your responsibilities..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add" onclick="addExperience()"><i class="fas fa-plus"></i> Add Experience</button>
+                    </fieldset>
+
+                    <!-- Projects -->
+                    <fieldset>
+                        <legend>Projects (Optional)</legend>
+                        <div id="project-fields">
+                            <div class="project-item">
+                                <div class="form-group">
+                                    <label>Project Name</label>
+                                    <input type="text" class="proj-name" placeholder="e.g. Portfolio Website">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea class="proj-desc" rows="2" placeholder="Briefly describe the project..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add" onclick="addProject()"><i class="fas fa-plus"></i> Add Project</button>
+                    </fieldset>
+                </form>
+
+                <div class="builder-actions">
+                    <button class="btn btn-primary" onclick="generatePDF()">Download PDF</button>
+                    <button class="btn btn-secondary" onclick="printResume()">Print Resume</button>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Preview -->
+            <div class="builder-preview-container">
+                <div class="preview-header">
+                    <h4>Live Preview</h4>
+                    <div class="zoom-controls">
+                        <button onclick="zoomPreview(0.1)"><i class="fas fa-search-plus"></i></button>
+                        <button onclick="zoomPreview(-0.1)"><i class="fas fa-search-minus"></i></button>
+                    </div>
+                </div>
+                <div class="resume-preview-wrapper">
+                    <!-- Resume Preview Element (The part that gets printed/downloaded) -->
+                    <div id="resume-preview" class="resume-template classic">
+                        <div class="resume-header">
+                            <h1 id="preview-name">Your Name</h1>
+                            <p id="preview-title">Job Title</p>
+                            <div class="resume-contact">
+                                <span id="preview-email"><i class="fas fa-envelope"></i> email@example.com</span>
+                                <span id="preview-phone"><i class="fas fa-phone"></i> +1 234 567 890</span>
+                                <span id="preview-address"><i class="fas fa-map-marker-alt"></i> Address, City</span>
+                            </div>
+                        </div>
+
+                        <div class="resume-body">
+                            <!-- Left Column (for 2-col layouts) / Top (for 1-col) -->
+                            <div class="resume-main">
+                                <div class="resume-section" id="preview-summary-section">
+                                    <h3>Professional Summary</h3>
+                                    <p id="preview-summary">Dedicated professional with experience in...</p>
+                                </div>
+
+                                <div class="resume-section" id="preview-experience-section">
+                                    <h3>Experience</h3>
+                                    <div id="preview-experience-list">
+                                        <!-- Dynamic Content -->
+                                    </div>
+                                </div>
+
+                                <div class="resume-section" id="preview-education-section">
+                                    <h3>Education</h3>
+                                    <div id="preview-education-list">
+                                        <!-- Dynamic Content -->
+                                    </div>
+                                </div>
+                                
+                                <div class="resume-section" id="preview-project-section">
+                                    <h3>Projects</h3>
+                                    <div id="preview-project-list">
+                                        <!-- Dynamic Content -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column (for 2-col layouts) -->
+                            <div class="resume-sidebar">
+                                <div class="resume-section" id="preview-skills-section">
+                                    <h3>Skills</h3>
+                                    <ul id="preview-skills-list">
+                                        <!-- Dynamic Content -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Users Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"This resume builder helped me land my first interview! The templates are so professional."</p>
+                    <h4>- Sarah Jenkins</h4>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Super easy to use. I loved the live preview feature. Highly recommended!"</p>
+                    <h4>- Michael Chen</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Have questions? Get in touch.</p>
+            </div>
+            <div class="contact-content">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <h2>Resume<span>Builder</span></h2>
+                <p>Building careers, one resume at a time.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#templates">Templates</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 ResumeBuilder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

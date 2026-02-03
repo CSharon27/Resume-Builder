@@ -1,0 +1,814 @@
+/* Global Styles */
+:root {
+    --primary-color: #008080; /* Teal */
+    --primary-dark: #006666;
+    --accent-color: #e0f2f1; /* Light Green/Gray */
+    --text-color: #333;
+    --light-text: #666;
+    --white: #ffffff;
+    --bg-light: #f9f9f9;
+    --border-color: #ddd;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-outline {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-sm {
+    padding: 5px 15px;
+    font-size: 0.9rem;
+}
+
+.btn-add {
+    background: transparent;
+    border: 1px dashed var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 15px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-add:hover {
+    background: var(--accent-color);
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+}
+.btn-success {
+    background-color: #27ae60;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link.btn-primary:hover {
+    color: var(--white);
+}
+
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-color);
+    margin: 5px 0;
+    transition: var(--transition);
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--white) 100%);
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--light-text);
+    margin-bottom: 30px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card .icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Templates Section */
+.templates {
+    padding: 80px 0;
+    background-color: var(--bg-light);
+}
+
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.template-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.template-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.template-card.active {
+    border: 3px solid var(--primary-color);
+}
+
+.template-img img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1/1.414; /* A4 aspect ratio */
+    object-fit: cover;
+    object-position: top;
+    background: #eee;
+}
+
+.template-info {
+    padding: 15px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+.template-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+/* Builder Section */
+.builder {
+    padding: 60px 0;
+    background-color: var(--white);
+}
+
+.builder-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+}
+
+/* Builder Form */
+.builder-form-container {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    max-height: 800px;
+    overflow-y: auto;
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+legend {
+    padding: 0 10px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.education-item, .experience-item, .project-item {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.builder-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Builder Preview */
+.builder-preview-container {
+    background: #555;
+    padding: 30px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.preview-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.zoom-controls button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    margin-left: 5px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.resume-preview-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 20px;
+}
+
+/* Base Resume Styles (A4 Size) */
+#resume-preview {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    padding: 25mm;
+    box-sizing: border-box;
+    transform-origin: top center;
+    transition: all 0.3s ease;
+    /* Default typography for resume */
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+}
+
+/* Template: Classic */
+.classic .resume-header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.classic .resume-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.classic .resume-contact {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.classic .resume-section {
+    margin-bottom: 20px;
+}
+
+.classic .resume-section h3 {
+    font-size: 16px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.classic .resume-sidebar .resume-section {
+    margin-top: 20px;
+    border-top: 1px solid #ccc;
+    padding-top: 20px;
+}
+
+/* Template: Modern */
+.modern {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    padding: 0 !important;
+}
+
+.modern .resume-sidebar {
+    background-color: #2c3e50;
+    color: white;
+    padding: 30px 20px;
+    height: 100%;
+}
+
+.modern .resume-main {
+    padding: 30px 25px;
+    background-color: white;
+}
+
+.modern .resume-header {
+    grid-column: span 2; /* Header spans both cols usually, or inside sidebar?? 
+       Let's put name in sidebar for modern usually, but structure is fixed in HTML.
+       We'll use grid areas to rearrange visually if needed.
+       For simple Modern: Sidebar left (contact, skills), Main right (exp, edu).
+       Header (Name) can be at top of Main.
+    */
+    display: none; /* Hide default header, we'll use specific placements */
+}
+/* Re-structuring for modern via Grid Areas if possible, or just standard flow */
+/* To make it robust without changing HTML too much, let's keep it simple: 
+   Sidebar contains Contact & Skills. Main contains Header(Name), Summary, Exp, Edu.
+*/
+.modern {
+    display: flex;
+    flex-direction: row-reverse; /* Main on right, Sidebar on left */
+}
+
+.modern .resume-sidebar {
+    width: 35%;
+    background: #34495e;
+    color: #ecf0f1;
+    padding: 20px;
+}
+
+.modern .resume-main {
+    width: 65%;
+    padding: 30px;
+}
+
+/* We need to move contact info to sidebar for Modern template? 
+   JS can help move DOM elements, OR we duplicate and hide/show.
+   For CSS only solution, it's hard to move "resume-header" info into sidebar.
+   
+   EASIER: Just STYLE it differently.
+   Let's make Modern have a coloured Header.
+*/
+.modern {
+    display: block !important;
+    padding: 0 !important;
+}
+
+.modern .resume-header {
+    background: #34495e;
+    color: white;
+    padding: 30px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.modern h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.modern .resume-contact {
+    color: #bdc3c7;
+    justify-content: flex-start;
+}
+
+.modern .resume-body {
+    display: flex;
+    padding: 0 30px 30px;
+    gap: 30px;
+}
+
+.modern .resume-main {
+    flex: 2;
+}
+
+.modern .resume-sidebar {
+    flex: 1;
+    border-left: 2px solid #eee;
+    padding-left: 20px;
+    background: transparent;
+    color: #333;
+}
+
+.modern h3 {
+    color: #34495e;
+    font-weight: 700;
+}
+
+
+/* Template: Minimal */
+.minimal .resume-header {
+    text-align: left;
+    border: none;
+    margin-bottom: 10px;
+}
+
+.minimal h1 {
+    font-weight: 300;
+    font-size: 36px;
+    letter-spacing: 1px;
+}
+
+.minimal .resume-contact {
+    justify-content: flex-start;
+    font-size: 13px;
+    color: #777;
+}
+
+.minimal .resume-body {
+    display: block; /* Single column */
+}
+
+.minimal .resume-section {
+    margin-bottom: 25px;
+}
+
+.minimal h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #000;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #000;
+    display: inline-block;
+}
+
+/* Template: Creative */
+.creative {
+    border-top: 10px solid var(--primary-color);
+}
+
+.creative .resume-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.creative h1 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-color);
+    font-size: 38px;
+}
+
+.creative .resume-contact {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    margin-top: 10px;
+}
+
+.creative .resume-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.creative .resume-section h3 {
+    color: var(--primary-color);
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+/* Testimonials */
+.testimonials {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+/* Contact */
+.contact {
+    padding: 80px 0;
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: #fff;
+    padding: 50px 0 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 30px;
+}
+
+.footer-logo h2 {
+    color: #fff;
+}
+.footer-logo span {
+    color: var(--primary-color);
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-right: 15px;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .builder-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .builder-form-container {
+        max-height: 500px;
+    }
+    
+    .resume-preview-wrapper {
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--white);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+        padding: 20px 0;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu li {
+        margin: 15px 0;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-btns {
+        justify-content: center;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #resume-preview, #resume-preview * {
+        visibility: visible;
+    }
+    #resume-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+}
